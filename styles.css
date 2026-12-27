@@ -282,7 +282,7 @@ html[lang="en"] .legal-note{ display:block; }
 .arch-chips button{ font:inherit; font-size:13.5px; font-weight:600; padding:8px 16px; border:1.5px solid var(--ink2); border-radius:999px; background:transparent; color:var(--ink2); cursor:pointer; transition:background .15s ease,color .15s ease; }
 .arch-chips button:hover{ background:var(--ink2); color:var(--bg); }
 .arch-hero-side{ display:flex; justify-content:flex-end; }
-.arch-poster{ margin:0; width:min(100%,340px); }
+.arch-poster{ margin:0; width:340px; max-width:100%; }
 .arch-poster img{ display:block; width:100%; height:auto; border-radius:8px; box-shadow:0 14px 44px rgba(0,0,0,.2); }
 .arch-bigyear{ font-family:'Newsreader',serif; font-size:clamp(120px,17vw,230px); line-height:.8; letter-spacing:-.04em; color:#E7E3D9; user-select:none; }
 .legal .arch-lead{ font-size:18px; max-width:56ch; margin:0 0 6px; color:var(--ink2); }
