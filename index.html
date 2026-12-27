@@ -125,6 +125,7 @@
           <p class="videos-status" data-i18n="videos.loading">Videos werden geladen …</p>
         </div>
         <div class="video-carousel-thumbs" id="videoThumbs"></div>
+        <p class="yt-note" data-i18n="yt.note">Mit dem Klick wird das Video von YouTube (Google) geladen; dabei wird deine IP-Adresse übertragen. <a href="#datenschutz">Datenschutz</a></p>
       </div>
       <a href="https://www.youtube.com/@adevantgarde1845" target="_blank" rel="noopener" class="offseason-link" data-i18n="media.yt">Zum YouTube-Kanal ↗</a>
 
@@ -367,7 +368,8 @@
               </ul>
             </div>
             <div class="tab-panel" id="r2-trailer">
-              <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/URCCvxXxok0" title="Trailer: An Earth Symphony" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+              <div class="video-embed yt-ph" data-yt="URCCvxXxok0" data-title="Trailer: An Earth Symphony"><button type="button" class="arch-vthumb" onclick="ytLoad(this)" aria-label="Video abspielen: Trailer: An Earth Symphony"><span class="yt-ph-label">YouTube</span><span class="arch-yt-play"></span></button></div>
+              <p class="yt-note" data-i18n="yt.note">Mit dem Klick wird das Video von YouTube (Google) geladen; dabei wird deine IP-Adresse übertragen. <a href="#datenschutz">Datenschutz</a></p>
             </div>
             </div>
           </div>
@@ -417,7 +419,8 @@
               </ul>
             </div>
             <div class="tab-panel" id="r1-trailer">
-              <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/NKH4M78VCag" title="Trailer: Zentaur – Quartet" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+              <div class="video-embed yt-ph" data-yt="NKH4M78VCag" data-title="Trailer: Zentaur – Quartet"><button type="button" class="arch-vthumb" onclick="ytLoad(this)" aria-label="Video abspielen: Trailer: Zentaur – Quartet"><span class="yt-ph-label">YouTube</span><span class="arch-yt-play"></span></button></div>
+              <p class="yt-note" data-i18n="yt.note">Mit dem Klick wird das Video von YouTube (Google) geladen; dabei wird deine IP-Adresse übertragen. <a href="#datenschutz">Datenschutz</a></p>
             </div>
             </div>
           </div>
@@ -1125,7 +1128,7 @@
     'nav.about':'About us', 'nav.events':'Upcoming events', 'nav.press':'Press', 'nav.contact':'Contact',
     'hon.title':'Honorary members', 'hon.chair':'(Honorary Chair)', 'hon.and':'and',
     'media.title':'Media', 'media.yt':'Go to YouTube channel ↗',
-    'videos.loading':'Loading videos …', 'videos.none':'No videos available at the moment.',
+    'yt.note':'Clicking loads the video from YouTube (Google) and transmits your IP address. <a href="#datenschutz">Privacy policy</a>', 'videos.loading':'Loading videos …', 'videos.none':'No videos available at the moment.',
     'team.loading':'Loading team …',
     'off.empty':'No confirmed events at the moment — please check back soon.',
     'off.legend':'Concerts by <span class="offseason-own-tag">aDevantgarde</span> and by our members',
@@ -1407,6 +1410,18 @@
   };
   const ARCH_NOTE_EN='The archive texts are available in German only.';
   const ARCH_YT_PLAY = '<svg aria-hidden="true" viewBox="0 0 68 48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.64 3.26-5.42 6.19C0 13.05 0 24 0 24s0 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C68 34.95 68 24 68 24s0-10.95-1.48-16.26z" fill="#FF0000"/><path d="M45 24 27 14v20" fill="#fff"/></svg>';
+  // YouTube nur nach Klick: Bis dahin gibt es keine Verbindung zu YouTube/Google (keine Vorschaubilder, keine Titel, kein Player)
+  function ytNoteHtml(){
+    return LANG === 'en'
+      ? 'Clicking loads the video from YouTube (Google) and transmits your IP address. <a href="#datenschutz">Privacy policy</a>'
+      : 'Mit dem Klick wird das Video von YouTube (Google) geladen; dabei wird deine IP-Adresse übertragen. <a href="#datenschutz">Datenschutz</a>';
+  }
+  function ytLoad(btn){
+    const host = btn.closest('[data-yt]');
+    if(!host) return;
+    host.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(host.dataset.yt) + '?autoplay=1&rel=0" title="' + (host.dataset.title || 'Video').replace(/"/g,'&quot;') + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  }
+  document.querySelectorAll('.yt-ph .arch-yt-play').forEach(s => { s.innerHTML = ARCH_YT_PLAY; });
   function archEsc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
   function archParse(s){ const p = s.slice(0,10).split('-').map(Number); return {y:p[0], m:p[1]-1, d:p[2], dow:new Date(p[0], p[1]-1, p[2]).getDay()}; }
   function archTime(s){
@@ -1445,7 +1460,7 @@
   function archVideoHtml(id, title, L){
     const t = archEsc(title);
     return `<div class="arch-vcard" data-yt="${archEsc(id)}" data-title="${t}"><div class="arch-vbox"><button type="button" class="arch-vthumb" onclick="archPlayVideo(this)" aria-label="${archEsc(L.play)}: ${t}">`
-      + `<img src="https://img.youtube.com/vi/${encodeURIComponent(id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="arch-yt-play">${ARCH_YT_PLAY}</span></button></div></div>`;
+      + `<span class="yt-ph-label">YouTube</span><span class="arch-yt-play">${ARCH_YT_PLAY}</span></button></div><p class="yt-note">${ytNoteHtml()}</p></div>`;
   }
   function archPlayVideo(btn){
     const card = btn.closest('.arch-vcard');
@@ -1548,7 +1563,7 @@
     const L = ARCH_L[LANG] || ARCH_L.de, P = ARCH2025_PLAYLIST;
     const n = `${P.count} ${LANG === 'en' ? 'videos' : 'Videos'}`;
     host.innerHTML = `<div class="arch-vcard arch-plcard" data-list="${archEsc(P.id)}" data-title="${archEsc(P.title)}"><div class="arch-vbox"><button type="button" class="arch-vthumb arch-plthumb" onclick="archPlayPlaylist(this)" aria-label="${archEsc(L.playlist)}: ${archEsc(P.title)}">`
-      + `<span class="arch-pl-label"><strong>${archEsc(P.title)}</strong><span>${archEsc(n)}</span></span><span class="arch-yt-play">${ARCH_YT_PLAY}</span></button></div></div>`
+      + `<span class="arch-pl-label"><strong>${archEsc(P.title)}</strong><span>${archEsc(n)}</span></span><span class="arch-yt-play">${ARCH_YT_PLAY}</span></button></div><p class="yt-note">${ytNoteHtml()}</p></div>`
       + `<p class="arch-pl-link"><a href="https://www.youtube.com/playlist?list=${encodeURIComponent(P.id)}" target="_blank" rel="noopener">${archEsc(L.playlistAll)}</a></p>`;
   }
   function archPlayPlaylist(btn){
@@ -1945,7 +1960,7 @@
     if(!thumbsEl) return;
     thumbsEl.innerHTML = videoList.map((v,i) => `
       <button type="button" class="video-carousel-thumb${i === videoIndex ? ' active' : ''}" onclick="goToVideo(${i})" aria-label="Video ${i + 1}">
-        <img src="https://img.youtube.com/vi/${v.id}/mqdefault.jpg" alt="${v.titel}" loading="lazy">
+        <span>${i + 1}</span>
       </button>
     `).join('');
   }
@@ -1953,11 +1968,10 @@
   function buildVideoStageHTML(v){
     return `
       <div class="video-carousel-stage" onclick="playCurrentVideo()" onmouseenter="pauseVideoTimer()" onmouseleave="restartVideoTimer()">
-        <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="${v.titel}" loading="lazy">
+        <span class="video-carousel-label">YouTube · Video ${videoIndex + 1} / ${videoList.length}</span>
         <div class="video-carousel-play">
           <svg viewBox="0 0 68 48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.64 3.26-5.42 6.19C0 13.05 0 24 0 24s0 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C68 34.95 68 24 68 24s0-10.95-1.48-16.26z" fill="#FF0000"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
         </div>
-        ${v.titel ? `<div class="video-carousel-title">${v.titel}</div>` : ''}
       </div>
     `;
   }
@@ -1996,7 +2010,7 @@
     if(!stage || !v) return;
     videoPlaying = true;
     if(videoTimer) clearInterval(videoTimer);
-    stage.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1" title="${v.titel}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+    stage.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1" title="Video ${videoIndex + 1}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
   }
 
   function pauseVideoTimer(){
@@ -2004,24 +2018,8 @@
   }
 
   function restartVideoTimer(){
+    // Kein automatischer Wechsel mehr (die Platzhalter sind neutral)
     if(videoTimer) clearInterval(videoTimer);
-    if(videoPlaying || videoList.length < 2) return;
-    videoTimer = setInterval(() => {
-      videoIndex = (videoIndex + 1) % videoList.length;
-      renderVideoStage();
-    }, 10000);
-  }
-
-  async function fetchYoutubeTitle(id){
-    try{
-      const url = `https://www.youtube.com/oembed?url=${encodeURIComponent('https://www.youtube.com/watch?v=' + id)}&format=json`;
-      const res = await fetch(url);
-      if(!res.ok) return '';
-      const data = await res.json();
-      return data.title || '';
-    } catch(err){
-      return ''; // Titel bleibt einfach leer, kein Problem für die Anzeige
-    }
   }
 
   async function loadVideos(){
@@ -2041,9 +2039,6 @@
       }
       renderVideoStage();
       restartVideoTimer();
-      // Titel kommen direkt von YouTube (oEmbed) und werden nachgeladen, sobald verfügbar.
-      await Promise.all(videoList.map(async v => { v.titel = await fetchYoutubeTitle(v.id); }));
-      if(!videoPlaying) renderVideoStage(false);
     } catch(err){
       console.error('Videos konnten nicht geladen werden.', err);
     }
