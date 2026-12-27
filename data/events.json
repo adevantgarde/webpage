@@ -1,0 +1,14 @@
+[
+ {
+  "titel": "Program Release Konzert",
+  "datum": "28.04.2027",
+  "zeit": "20:00:00",
+  "beschreibung": "Wir laden ein zu einem Konzert, bei dem wir unser Festivalprogramm vorstellen möchten. Neben der Programmpräsentation erklingt das piano concerto von Connor McLean, gespielt von Nikolaus von Bemberg.",
+  "link": "mehr Infos folgen in Kürze",
+  "foto": "data/img/1sWTQXYZP4bm0M_NySsXNXMZIhN5gyCc8.jpg",
+  "ort": "Schwere Reiter München",
+  "bestaetigt": true,
+  "eigen": true,
+  "datumRaw": "Date(2027,3,28)"
+ }
+]

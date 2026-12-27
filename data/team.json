@@ -1,0 +1,74 @@
+[
+ {
+  "name": "Markus Lehmann-Horn",
+  "funktion": "Künstlerische Leitung & 1. Vorstandsvorsitzender",
+  "bild": "data/img/1vsCZwbkiuc32sKGMcGUgDyK5eMXb6uN2.jpg",
+  "website": "https://www.markuslehmannhorn.com/",
+  "credit": "Schelke Fotografie",
+  "funktionEn": ""
+ },
+ {
+  "name": "Alexander Strauch",
+  "funktion": "Künstlerische Leitung",
+  "bild": "data/img/1ohqnsH33PaAt3p3WPxqfJS9aHcc60ChG.jpg",
+  "website": "https://strauchcomposer.de/",
+  "credit": "Privat",
+  "funktionEn": ""
+ },
+ {
+  "name": "Leon Zmelty",
+  "funktion": "Künstlerische Leitung",
+  "bild": "data/img/1t2Mblv8dWVN2DcnAaO26tLe5WJIbk2oK.jpg",
+  "website": "https://leonzmelty.de/",
+  "credit": "René Erbstroh",
+  "funktionEn": ""
+ },
+ {
+  "name": "Katrin Klose",
+  "funktion": "2. Vorstandsvorsitzende",
+  "bild": "data/img/11WgCfYP62Ebn90o8Xsdw5oyA77QrBZ1T.jpg",
+  "website": "https://www.katrin-klose-komponistin.de/",
+  "credit": "Astrid Ackermann",
+  "funktionEn": ""
+ },
+ {
+  "name": "Christian Dieck",
+  "funktion": "Schatzmeister und KBB",
+  "bild": "data/img/1lht8xlLvXq0Eww8lwpM7g48-_ViLHjGh.jpg",
+  "website": "https://christiandieck.com/",
+  "credit": "privat",
+  "funktionEn": ""
+ },
+ {
+  "name": "Jakob Stillmark",
+  "funktion": "Kuratorium",
+  "bild": "data/img/1maXpkLbNO9D8naCqJVevcUkBRRD4v8Yc.jpg",
+  "website": "https://www.jakob-stillmark.de/",
+  "credit": "Privat",
+  "funktionEn": ""
+ },
+ {
+  "name": "Henrik Ajax",
+  "funktion": "Kuratorium",
+  "bild": "data/img/1rawWZOpk2Mwa6s_oqrAD_J9b4YYk3anz.jpg",
+  "website": "https://www.henrik-ajax.net/",
+  "credit": "Privat",
+  "funktionEn": ""
+ },
+ {
+  "name": "Abigél Varga",
+  "funktion": "Kuratorium",
+  "bild": "data/img/1sL_ZwMLynVpsBbChXyxY_hhpjQKfwBov.jpg",
+  "website": "https://www.abigelvarga.com/",
+  "credit": "Gábor Németh",
+  "funktionEn": ""
+ },
+ {
+  "name": "Michael Emanuel Bauer",
+  "funktion": "Kuratorium",
+  "bild": "data/img/1xGYr22Ww-V0nMOC84-W5bTjEQ-14Zp3m.jpg",
+  "website": "https://www.muenchner-kammerspiele.de/de/wir/9787-michael-emanuel-bauer",
+  "credit": "Privat",
+  "funktionEn": ""
+ }
+]
