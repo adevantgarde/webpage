@@ -332,7 +332,7 @@ details[open] > summary .arch-ev-chev{ transform:rotate(180deg); border-color:va
 /* ---- Video im Konzert (wie auf "Über uns": Vorschaubild + YouTube-Button, Klick startet den Player) ---- */
 .arch-vcard{ margin:4px 0 24px; max-width:64ch; }
 .arch-vbox{ position:relative; aspect-ratio:16/9; background:#000; border-radius:12px; overflow:hidden; }
-.arch-vthumb{ position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; background:#000; cursor:pointer; display:block; overflow:hidden; }
+.arch-vthumb{ position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; background:linear-gradient(135deg,#2B2825 0%,#17130F 100%); cursor:pointer; display:block; overflow:hidden; }
 .arch-vthumb img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .35s ease, filter .35s ease; }
 .arch-vthumb:hover img{ transform:scale(1.04); filter:brightness(.85); }
 .arch-yt-play{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; }
@@ -869,3 +869,13 @@ html.arch-fs-lock{ overflow:hidden; }
   #page-records .release{ grid-template-columns:1fr; }
   #page-records .cover{ max-width:220px; }
 }
+
+/* YouTube-Platzhalter (Zwei-Klick): neutrale Fläche, keine Verbindung zu YouTube vor dem Klick */
+.yt-ph-label{ position:absolute; left:16px; top:14px; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:#F3EFE8; opacity:.7; }
+.arch-vthumb:hover{ filter:brightness(1.15); }
+.yt-note{ font-size:12.5px; line-height:1.45; margin:8px 0 0; max-width:64ch; opacity:.7; }
+.yt-note a{ color:inherit; text-decoration:underline; }
+#page-ueber-uns .video-carousel-stage{ background:linear-gradient(135deg,#2B2825 0%,#17130F 100%); }
+#page-ueber-uns .video-carousel-label{ position:absolute; left:16px; top:14px; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:#F3EFE8; opacity:.7; }
+#page-ueber-uns .video-carousel-thumb{ display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#2B2825 0%,#17130F 100%); color:#F3EFE8; font-family:'IBM Plex Mono',monospace; font-size:13px; }
+#page-ueber-uns .video-carousel-wrap .yt-note{ margin:-6px 0 18px; }
